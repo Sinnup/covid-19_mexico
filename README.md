@@ -19,3 +19,15 @@ http://datosabiertos.salud.gob.mx/gobmx/salud/datos_abiertos/datos_abiertos_covi
 https://www.gob.mx/salud/documentos/datos-abiertos-152127.
 
 Download it and change the name of the file in the jupyter corresponding cell.
+## Sitio publicado
+
+https://covid-19-mexico-exploratory.web.app
+
+Para regenerar `Covid19Mexico/public/index.html` desde el notebook, exporta con las
+imágenes como archivos externos (no incrustadas en base64) para mantener la página ligera:
+
+```
+jupyter nbconvert --to html --no-input --ExtractOutputPreprocessor.enabled=True Covid19Mexico.ipynb
+```
+
+Después despliega con `firebase deploy --only hosting` desde la carpeta `Covid19Mexico/`.
